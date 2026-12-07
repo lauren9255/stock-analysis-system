@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>四股比較分析｜智慧台股分析與投資決策輔助系統</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body data-page="compare">
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="brand-title">智慧台股決策輔助系統</span>
+      <span class="badge-v2">V2</span>
+    </div>
+    <div class="nav-links">
+      <a href="/" class="nav-link">單股現況分析</a>
+      <a href="/compare" class="nav-link active">四股總覽比較</a>
+      <button id="logoutBtn" class="btn-outline-sm">登出</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="card">
+      <div class="card-header">
+        <h2>四檔科技股共同交易日綜合比較</h2>
+        <span class="meta-info" id="compareMeta">分析基準：--</span>
+      </div>
+
+      <!-- 排名保護警告橫幅 -->
+      <div id="rankingBanner" class="alert-box hidden"></div>
+
+      <div class="table-responsive">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>正式名次</th>
+              <th>股票代號 / 名稱</th>
+              <th>股價交易日</th>
+              <th>技術分數</th>
+              <th>新聞分數</th>
+              <th>NEII 強度</th>
+              <th>動態權重 (技/新)</th>
+              <th>綜合評分</th>
+              <th>參考訊號</th>
+            </tr>
+          </thead>
+          <tbody id="compareTableBody">
+            <tr><td colspan="9" class="text-center">正在載入四股比較資料...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 雙股票累積報酬率比較圖 -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2>雙股票累積報酬率比較圖</h2>
+          <p class="sub-caption">公式：(C_t / C_0 − 1) × 100%（共同交易日收盤價計算，未含股利與交易費用）</p>
+        </div>
+        <div class="pair-selectors">
+          <select id="stockASelect" class="form-select">
+            <option value="2330" selected>2330 台積電</option>
+            <option value="2317">2317 鴻海</option>
+            <option value="2308">2308 台達電</option>
+            <option value="2454">2454 聯發科</option>
+          </select>
+          <span>VS</span>
+          <select id="stockBSelect" class="form-select">
+            <option value="2330">2330 台積電</option>
+            <option value="2317">2317 鴻海</option>
+            <option value="2308">2308 台達電</option>
+            <option value="2454" selected>2454 聯發科</option>
+          </select>
+          <button id="drawReturnBtn" class="btn-primary">更新比較圖</button>
+        </div>
+      </div>
+
+      <div class="chart-container-lg">
+        <canvas id="returnChart"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

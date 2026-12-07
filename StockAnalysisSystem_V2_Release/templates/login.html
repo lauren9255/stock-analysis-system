@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>登入｜智慧台股分析與投資決策輔助系統</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body class="login-body">
+  <div class="login-card">
+    <div class="login-header">
+      <span class="badge-v2">V2 決策輔助系統</span>
+      <h1>智慧台股分析系統</h1>
+      <p>整合日線技術指標與雙語 AI 新聞強度分析</p>
+    </div>
+
+    <form id="loginForm" class="login-form">
+      <div class="form-group">
+        <label for="username">帳號</label>
+        <input type="text" id="username" placeholder="請輸入帳號（預設 admin）" required autocomplete="username" />
+      </div>
+      <div class="form-group">
+        <label for="password">密碼</label>
+        <input type="password" id="password" placeholder="請輸入密碼（預設 1234）" required autocomplete="current-password" />
+      </div>
+      <div id="loginError" class="alert-box alert-danger hidden"></div>
+      <button type="submit" class="btn-primary btn-block" id="loginBtn">登入系統</button>
+    </form>
+
+    <div class="login-footer">
+      本系統僅供學術研究與決策輔助參考，不構成任何投資買賣建議。
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

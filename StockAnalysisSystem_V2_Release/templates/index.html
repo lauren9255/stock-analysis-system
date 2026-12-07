@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>單股現況分析｜智慧台股分析與投資決策輔助系統</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body data-page="single">
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="brand-title">智慧台股決策輔助系統</span>
+      <span class="badge-v2">V2</span>
+    </div>
+    <div class="nav-links">
+      <a href="/" class="nav-link active">單股現況分析</a>
+      <a href="/compare" class="nav-link">四股總覽比較</a>
+      <button id="logoutBtn" class="btn-outline-sm">登出</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- 控制列：標的選擇與歷史模式 -->
+    <section class="control-bar card">
+      <div class="stock-tabs" id="stockTabs">
+        <button class="tab-btn active" data-stock="2330">2330 台積電</button>
+        <button class="tab-btn" data-stock="2317">2317 鴻海</button>
+        <button class="tab-btn" data-stock="2308">2308 台達電</button>
+        <button class="tab-btn" data-stock="2454">2454 聯發科</button>
+      </div>
+
+      <div class="mode-controls">
+        <select id="modeSelect" class="form-select">
+          <option value="latest">最新整合模式 (Latest)</option>
+          <option value="historical">歷史截止日模式 (Historical)</option>
+        </select>
+        <input type="date" id="endDateInput" class="form-input hidden" />
+        <button id="refreshBtn" class="btn-primary">重新分析</button>
+      </div>
+    </section>
+
+    <!-- 狀態與警告橫幅區 -->
+    <div id="statusBanner" class="alert-box hidden"></div>
+
+    <!-- 核心四大評分指標卡片 -->
+    <section class="metrics-grid" id="metricsGrid">
+      <div class="card metric-card">
+        <div class="metric-label">綜合決策評分 (S_final)</div>
+        <div class="metric-main">
+          <span class="metric-value" id="finalScore">--</span>
+          <span class="signal-pill signal-neutral" id="signalBadge">載入中</span>
+        </div>
+        <div class="metric-sub" id="suggestionText">--</div>
+      </div>
+
+      <div class="card metric-card">
+        <div class="metric-label">技術面評分 (S_tech)</div>
+        <div class="metric-main">
+          <span class="metric-value" id="techScore">--</span>
+          <span class="weight-tag" id="techWeight">權重 --%</span>
+        </div>
+        <div class="metric-sub">日線 MA20 / MA60 / RSI / MACD</div>
+      </div>
+
+      <div class="card metric-card">
+        <div class="metric-label">新聞面評分 (S_news)</div>
+        <div class="metric-main">
+          <span class="metric-value" id="newsScore">--</span>
+          <span class="weight-tag" id="newsWeight">權重 --%</span>
+        </div>
+        <div class="metric-sub" id="newsStatusSub">雙語 AI 事件語意量化</div>
+      </div>
+
+      <div class="card metric-card">
+        <div class="metric-label">新聞事件強度 (NEII)</div>
+        <div class="metric-main">
+          <span class="metric-value" id="neiiScore">--</span>
+          <span class="metric-unit">/ 100</span>
+        </div>
+        <div class="weight-bar-wrapper">
+          <div class="weight-bar">
+            <div class="weight-bar-tech" id="barTech" style="width: 50%"></div>
+            <div class="weight-bar-news" id="barNews" style="width: 50%"></div>
+          </div>
+          <div class="weight-bar-legend">
+            <span>技術權重</span>
+            <span>新聞權重</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 圖表與決策理由雙欄 -->
+    <section class="analysis-grid">
+      <div class="card chart-panel">
+        <div class="card-header">
+          <h2>歷史日線與均線走勢（近 90 日）</h2>
+          <span class="meta-info" id="chartDateRange">--</span>
+        </div>
+        <div class="chart-container">
+          <canvas id="priceChart"></canvas>
+        </div>
+        <div class="sub-charts-grid">
+          <div class="sub-chart-box">
+            <h4>RSI (14) 相對強弱指標</h4>
+            <canvas id="rsiChart"></canvas>
+          </div>
+          <div class="sub-chart-box">
+            <h4>MACD 趨勢動能</h4>
+            <canvas id="macdChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="card reason-panel">
+        <div class="card-header">
+          <h2>分析基準與判讀理由</h2>
+        </div>
+
+        <div class="meta-box">
+          <div><strong>股價交易日：</strong><span id="tradeDate">--</span></div>
+          <div><strong>應使用交易日：</strong><span id="expectedDate">--</span></div>
+          <div><strong>分析截止時間：</strong><span id="asOfTime">--</span></div>
+          <div><strong>評估模式狀態：</strong><span id="analysisStatus">--</span></div>
+        </div>
+
+        <div id="riskAlertsBox" class="risk-section hidden"></div>
+
+        <h3>技術面規則明細</h3>
+        <ul id="techReasonsList" class="reason-list">
+          <li>讀取中...</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- AI 新聞事件佐證卡片列表 -->
+    <section class="card news-section">
+      <div class="card-header">
+        <h2>入選核心新聞與原文引用佐證</h2>
+        <span class="meta-info" id="newsMetaInfo">--</span>
+      </div>
+      <div id="newsList" class="news-list">
+        <p class="empty-text">正在載入新聞分析快照...</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "stock_id": "2330",
+  "stock_name": "台積電",
+  "status": "service_error",
+  "collection_status": "partial_content",
+  "collection_metadata": {
+    "collected_at": "2026-11-30T13:25:49.541276+00:00"
+  },
+  "scoring_ready": false,
+  "articles": [],
+  "screening": [],
+  "selected_count": 0,
+  "prepared_count": 0,
+  "input_count": 0,
+  "analyzed_at": "2026-11-30T13:25:51.788322+00:00",
+  "refresh_started_at": "2026-11-30T13:22:42.489717+00:00",
+  "refresh_status": "failed",
+  "refresh_error_stage": "analysis",
+  "refresh_error_type": "ValueError",
+  "overall_analysis": "本次新聞更新失敗，不能視為沒有重大新聞；暫時僅使用技術面。"
+}
