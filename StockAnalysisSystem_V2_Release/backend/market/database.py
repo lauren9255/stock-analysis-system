@@ -1,19 +1,21 @@
-
 import os
 import mysql.connector
 from backend.market.stock_data import STOCKS, get_stock_data
 
 DB_CONFIG = {
-    "host": "127.0.0.1",
-    "port": 3306,
+    "host": os.getenv("DB_HOST", "127.0.0.1"),
+    "port": int(os.getenv("DB_PORT", "3306")),
     "user": os.getenv("DB_USER", "root"),
     "password": os.getenv("DB_PASSWORD", ""),
-    "database": "stock_analysis_db"
+    "database": os.getenv("DB_NAME", "stock_analysis_db")
 }
 
 
 def get_connection():
-    return mysql.connector.connect(**DB_CONFIG, use_pure=True)
+    config = dict(DB_CONFIG, use_pure=True)
+    if config["host"] not in ("127.0.0.1", "localhost"):
+        config["ssl_disabled"] = False
+    return mysql.connector.connect(**config)
 
 
 def save_stock_prices(stock_id, start_date, end_date):
